@@ -1,0 +1,140 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Celular Virtual Vanderlei</title><meta name="theme-color" content="#07112d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(circle at 20% 0,#173b8f,#050914 55%);color:#fff;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:14px 10px 22px}
+h1{font-size:24px;margin:4px 0 2px;text-align:center}.sub{opacity:.85;text-align:center;margin:0 0 10px;font-size:14px}
+#install{background:linear-gradient(135deg,#f5c542,#ff9f1a);color:#201400;border:0;border-radius:999px;padding:13px 22px;font-weight:900;font-size:16px;box-shadow:0 8px 24px #0008;cursor:pointer;margin-bottom:14px}
+.phone{width:min(400px,96vw);height:min(780px,calc(100dvh - 150px));min-height:600px;background:#05070d;border:3px solid #f5c542;border-radius:44px;padding:10px;box-shadow:0 24px 60px #000c,inset 0 0 0 2px #222}
+.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#0b3b9e,#07112d 55%,#0a6b5e)}
+.screen.w2{background:linear-gradient(160deg,#3b0f6e,#07112d 55%,#8a5a00)}.screen.w3{background:linear-gradient(160deg,#063,#07112d 60%,#123)}
+.notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#05070d;border-radius:999px;z-index:5}
+.status{height:38px;display:flex;justify-content:space-between;align-items:center;padding:8px 18px 0;font-weight:800;font-size:13px;position:relative;z-index:4}
+.view{position:absolute;inset:38px 0 58px;overflow:auto;padding:14px}
+.hidden{display:none!important}.clock{font-size:52px;font-weight:900;text-align:center;margin:22px 0 0;text-shadow:0 4px 18px #000}.date{text-align:center;opacity:.92;margin-bottom:24px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}.app{background:none;border:0;color:#fff;font-weight:700;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ico{width:60px;height:60px;border-radius:17px;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 18px #0007,inset 0 1px 0 #fff8}
+.dock{position:absolute;left:14px;right:14px;bottom:66px;background:#ffffff2b;backdrop-filter:blur(12px);border-radius:26px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;justify-content:space-around;align-items:center;background:#0009;z-index:6}.nav button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:8px 22px}
+.panel{background:#0d1730f2;border:1px solid #ffffff2a;border-radius:24px;padding:16px;min-height:100%}.panel h2{margin:2px 0 14px;font-size:24px}
+.btn{width:100%;border:0;border-radius:16px;padding:14px;font-weight:900;font-size:16px;background:linear-gradient(135deg,#f5c542,#ff9f1a);color:#201400;cursor:pointer;margin:8px 0}.btn2{background:#1d2c52;color:#fff}.btnG{background:linear-gradient(135deg,#00c853,#009624);color:#fff}.btnR{background:#d32f2f;color:#fff}
+input,textarea{width:100%;border:1px solid #ffffff33;background:#07112d;color:#fff;border-radius:14px;padding:13px;font-size:16px;margin:6px 0}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.keys button{height:62px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:24px;font-weight:800;cursor:pointer}
+.display{font-size:34px;font-weight:900;text-align:center;min-height:48px;word-break:break-all}
+.chat{display:flex;flex-direction:column;gap:8px;min-height:300px}.msg{max-width:82%;padding:10px 12px;border-radius:16px;background:#1d2c52}.msg.me{align-self:flex-end;background:#075e54}.row{display:flex;gap:8px}.row input{flex:1}.row button{border:0;border-radius:14px;background:#00c853;color:#fff;font-weight:900;padding:0 16px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photos div,.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:pointer}
+video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000;border-radius:18px}.scene{height:320px;border-radius:18px;background:linear-gradient(#57b6ff 55%,#168a4c 56%);display:grid;place-items:center;font-size:90px}
+.calcD{font-size:42px;text-align:right;background:#07112d;border-radius:16px;padding:16px;min-height:76px;word-break:break-all}.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.calc button{height:58px;border:0;border-radius:16px;background:#1d2c52;color:#fff;font-size:21px;font-weight:900}.calc .op{background:#f5c542;color:#201400}
+.note{background:#16244a;border-radius:16px;padding:12px;margin:10px 0}.note button{float:right;background:#d32f2f;color:#fff;border:0;border-radius:10px;padding:6px 10px}
+.link{display:block;background:#16244a;color:#fff;text-decoration:none;border-radius:16px;padding:15px;margin:10px 0;font-weight:800}.small{font-size:13px;opacity:.85;line-height:1.45}.big{font-size:46px;font-weight:900;text-align:center}
+select{width:100%;padding:13px;border-radius:14px;font-size:16px}
+</style></head><body>
+<h1>📱 Celular Virtual Vanderlei</h1><p class="sub">Um celular dentro do seu celular — protótipo para testar</p>
+<button id="install">⬇️ Instalar aplicativo</button>
+<div class="phone"><div class="screen" id="screen"><div class="notch"></div>
+<div class="status"><span id="stime">--:--</span><span>📶 5G&nbsp; 🔋100%</span></div>
+
+<section class="view" id="home"><div class="clock" id="clock">--:--</div><div class="date" id="date"></div><div class="grid" id="grid"></div>
+<div class="dock" id="dock"></div></section>
+
+<section class="view hidden" id="appView"><div class="panel" id="panel"></div></section>
+<div class="nav"><button onclick="back()" aria-label="Voltar">◀</button><button onclick="goHome()" aria-label="Início">●</button><button onclick="goHome()" aria-label="Apps">▦</button></div>
+</div></div>
+<p class="small" style="max-width:400px;text-align:center">Protótipo: telefone e WhatsApp são simulados aqui dentro. Câmera só liga se você apertar o botão dela.</p>
+<script>
+const $=id=>document.getElementById(id);
+const APPS=[
+['telefone','Telefone','📞','linear-gradient(135deg,#00c853,#00695c)'],
+['whats','WhatsApp','💬','linear-gradient(135deg,#25d366,#128c7e)'],
+['camera','Câmera','📷','linear-gradient(135deg,#90a4ae,#37474f)'],
+['fotos','Fotos','🖼️','linear-gradient(135deg,#ffb300,#fb8c00)'],
+['relogio','Relógio','⏰','linear-gradient(135deg,#263238,#000)'],
+['calc','Calculadora','🧮','linear-gradient(135deg,#5e35b1,#311b92)'],
+['notas','Notas','📝','linear-gradient(135deg,#fdd835,#f9a825)'],
+['ajustes','Ajustes','⚙️','linear-gradient(135deg,#78909c,#455a64)'],
+['vanderlei','Vanderlei Apps','👑','linear-gradient(135deg,#f5c542,#b8860b)'],
+['jogos','Jogos','🎮','linear-gradient(135deg,#00acc1,#006064)'],
+['mobilidade','Mobilidade','🏍️','linear-gradient(135deg,#3949ab,#1a237e)'],
+['calendario','Calendário','📅','linear-gradient(135deg,#e53935,#8e0000)']];
+function tile(a){return `<button class="app" onclick="openApp('${a[0]}')"><span class="ico" style="background:${a[3]}">${a[2]}</span>${a[1]}</button>`}
+$('grid').innerHTML=APPS.map(tile).join('');
+$('dock').innerHTML=APPS.slice(0,4).map(tile).join('');
+function tick(){const d=new Date(),h=String(d.getHours()).padStart(2,'0'),m=String(d.getMinutes()).padStart(2,'0'),s=String(d.getSeconds()).padStart(2,'0');
+$('clock').textContent=h+':'+m;$('stime').textContent=h+':'+m;
+$('date').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const e=$('liveClock');if(e)e.textContent=h+':'+m+':'+s;}
+setInterval(tick,1000);tick();
+let current='home';
+function show(id){$('home').classList.toggle('hidden',id!=='home');$('appView').classList.toggle('hidden',id==='home');current=id}
+function goHome(){stopCam();show('home')}
+function back(){goHome()}
+let stream=null;function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function openApp(id){stopCam();show(id);({telefone,whats,camera,fotos,relogio,calc,notas,ajustes,vanderlei,jogos,mobilidade,calendario}[id])()}
+function head(t){return `<h2>${t}</h2>`}
+/* Telefone */
+let num='',callTimer=null;
+function telefone(){$('panel').innerHTML=head('📞 Telefone')+`<div class="display" id="num">${num||'Digite o número'}</div><div class="keys">${'123456789*0#'.split('').map(k=>`<button onclick="key('${k}')">${k}</button>`).join('')}</div>
+<button class="btn btnG" onclick="call()">📞 Ligar (simulado)</button><button class="btn btn2" onclick="num=num.slice(0,-1);telefone()">⌫ Apagar</button><div id="callBox"></div>`}
+function key(k){num+=k;$('num').textContent=num}
+function call(){if(!num){alert('Digite um número primeiro');return}let s=0;$('callBox').innerHTML=`<p class="big">📞</p><p style="text-align:center">Ligando para <b>${num}</b>…<br><span id="ct">00:00</span></p><button class="btn btnR" onclick="endCall()">Desligar</button>`;
+clearInterval(callTimer);callTimer=setInterval(()=>{s++;const e=$('ct');if(e)e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}
+function endCall(){clearInterval(callTimer);$('callBox').innerHTML='<p style="text-align:center">Chamada encerrada ✅</p>'}
+/* WhatsApp simulado */
+let msgs=JSON.parse(localStorage.getItem('cv_msgs')||'[{"t":"Oi! Este é o WhatsApp simulado do celular virtual 👋","me":0}]');
+function whats(){$('panel').innerHTML=head('💬 WhatsApp <span class="small">(simulado)</span>')+`<div class="chat" id="chat">${msgs.map(m=>`<div class="msg ${m.me?'me':''}">${m.t}</div>`).join('')}</div>
+<div class="row"><input id="wmsg" placeholder="Mensagem" onkeydown="if(event.key==='Enter')sendW()"><button onclick="sendW()">➤</button></div>
+<a class="link" href="https://wa.me/5514991079747" target="_blank" rel="noopener">Abrir WhatsApp real da Vanderlei Apps</a>`}
+function sendW(){const v=$('wmsg').value.trim();if(!v)return;msgs.push({t:v.replace(/</g,'&lt;'),me:1});localStorage.setItem('cv_msgs',JSON.stringify(msgs));whats();
+setTimeout(()=>{msgs.push({t:'Recebido! ✅ (resposta simulada)',me:0});localStorage.setItem('cv_msgs',JSON.stringify(msgs));if(current==='whats')whats()},700)}
+/* Câmera + Fotos */
+let shots=JSON.parse(localStorage.getItem('cv_shots')||'[]');
+function camera(){$('panel').innerHTML=head('📷 Câmera')+`<div id="camBox"><div class="scene">🏍️</div></div>
+<button class="btn" onclick="startCam()">▶️ Ligar câmera de verdade</button>
+<button class="btn btnG" onclick="snap()">📸 Tirar foto</button><p class="small">Sem ligar, a foto sai da cena de exemplo. A foto vai para o app Fotos.</p>`}
+async function startCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+$('camBox').innerHTML='<video id="vid" autoplay playsinline muted></video>';$('vid').srcObject=stream}
+catch(e){alert('Câmera não liberada. Você pode tirar foto da cena de exemplo.')}}
+function snap(){const c=document.createElement('canvas');c.width=480;c.height=640;const x=c.getContext('2d');const v=$('vid');
+if(v&&stream){x.drawImage(v,0,0,480,640)}else{const g=x.createLinearGradient(0,0,0,640);g.addColorStop(0,'#57b6ff');g.addColorStop(.55,'#57b6ff');g.addColorStop(.56,'#168a4c');g.addColorStop(1,'#0b5a30');x.fillStyle=g;x.fillRect(0,0,480,640);x.font='150px serif';x.textAlign='center';x.fillText('🏍️',240,380)}
+shots.unshift(c.toDataURL('image/jpeg',.75));shots=shots.slice(0,12);localStorage.setItem('cv_shots',JSON.stringify(shots));alert('Foto salva em Fotos ✅')}
+function fotos(){const demo=['linear-gradient(135deg,#f5c542,#ff7043)','linear-gradient(135deg,#29b6f6,#1565c0)','linear-gradient(135deg,#66bb6a,#1b5e20)','linear-gradient(135deg,#ab47bc,#4a148c)','linear-gradient(135deg,#26a69a,#004d40)','linear-gradient(135deg,#ef5350,#7f0000)'];
+$('panel').innerHTML=head('🖼️ Fotos')+`<div class="photos">${shots.map(s=>`<img src="${s}" onclick="bigPhoto(this.src)">`).join('')}${demo.map(d=>`<div style="background:${d}" onclick="alert('Foto de exemplo do protótipo')"></div>`).join('')}</div><div id="big"></div>`}
+function bigPhoto(src){$('big').innerHTML=`<img src="${src}" style="width:100%;border-radius:18px;margin-top:12px">`}
+/* Relógio */
+let sw=0,swT=null;
+function relogio(){$('panel').innerHTML=head('⏰ Relógio')+`<div class="big" id="liveClock">--:--:--</div><p style="text-align:center">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
+<h3>Cronômetro</h3><div class="big" id="sw">00:00.0</div><button class="btn btnG" onclick="swStart()">▶️ Começar / Pausar</button><button class="btn btn2" onclick="sw=0;swT&&clearInterval(swT);swT=null;updSw()">Zerar</button>`;tick()}
+function updSw(){const e=$('sw');if(e)e.textContent=String(Math.floor(sw/600)).padStart(2,'0')+':'+String(Math.floor(sw/10)%60).padStart(2,'0')+'.'+(sw%10)}
+function swStart(){if(swT){clearInterval(swT);swT=null}else{swT=setInterval(()=>{sw++;updSw()},100)}}
+/* Calculadora */
+let expr='';
+function calc(){$('panel').innerHTML=head('🧮 Calculadora')+`<div class="calcD" id="cd">${expr||'0'}</div><div class="calc">${['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='].map(k=>`<button class="${'÷×−+='.includes(k)?'op':''}" onclick="ck('${k}')">${k}</button>`).join('')}</div>`}
+function ck(k){if(k==='C')expr='';else if(k==='⌫')expr=expr.slice(0,-1);else if(k==='='){try{expr=String(Function('return ('+expr.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-')+')')())}catch(e){expr='Erro'}}
+else expr+=k;$('cd').textContent=expr||'0'}
+/* Notas */
+let notes=JSON.parse(localStorage.getItem('cv_notes')||'[]');
+function notas(){$('panel').innerHTML=head('📝 Notas')+`<textarea id="note" rows="3" placeholder="Escreva sua nota…"></textarea><button class="btn" onclick="addNote()">Salvar nota</button>
+${notes.length?notes.map((n,i)=>`<div class="note"><button onclick="delNote(${i})">Apagar</button>${n}</div>`).join(''):'<p class="small">Nenhuma nota ainda.</p>'}`}
+function addNote(){const v=$('note').value.trim();if(!v)return;notes.unshift(v.replace(/</g,'&lt;'));localStorage.setItem('cv_notes',JSON.stringify(notes));notas()}
+function delNote(i){notes.splice(i,1);localStorage.setItem('cv_notes',JSON.stringify(notes));notas()}
+/* Ajustes */
+function ajustes(){$('panel').innerHTML=head('⚙️ Ajustes')+`<p><b>Papel de parede</b></p><select onchange="wall(this.value)"><option value="">Azul premium</option><option value="w2">Roxo e ouro</option><option value="w3">Verde noite</option></select>
+<button class="btn btn2" onclick="alert('Brilho no máximo ✅ (simulado)')">☀️ Brilho</button>
+<button class="btn btn2" onclick="alert('Wi-Fi conectado ✅ (simulado)')">📶 Wi-Fi</button>
+<button class="btn btnR" onclick="if(confirm('Apagar notas, mensagens e fotos do protótipo?')){localStorage.clear();msgs=[];notes=[];shots=[];alert('Apagado ✅')}">Apagar dados do protótipo</button>
+<p class="small">Celular Virtual Vanderlei — protótipo v1</p>`}
+function wall(v){$('screen').className='screen '+v}
+/* Vanderlei */
+function vanderlei(){$('panel').innerHTML=head('👑 Vanderlei Apps')+`
+<a class="link" href="https://vanderlei3838.github.io/vanderlei-apps/?v=3" target="_blank" rel="noopener">📱 Ver aplicativos personalizados</a>
+<a class="link" href="https://vanderlei3838.github.io/jogos-vanderlei-apps/?v=5" target="_blank" rel="noopener">🎮 Jogos para crianças</a>
+<a class="link" href="https://vanderlei3838.github.io/vanderlei-mobilidade/" target="_blank" rel="noopener">🏍️ Vanderlei Mobilidade</a>
+<a class="link" href="https://wa.me/5514991079747" target="_blank" rel="noopener">💬 WhatsApp (14) 99107-9747</a>`}
+function jogos(){$('panel').innerHTML=head('🎮 Jogos')+`<a class="link" href="https://vanderlei3838.github.io/jogos-vanderlei-apps/?v=5" target="_blank" rel="noopener">▶️ Abrir jogos das crianças</a><p class="small">Turminha da Motoquinha, Corrida, Cores e Números e Memória dos Bichinhos.</p>`}
+function mobilidade(){$('panel').innerHTML=head('🏍️ Mobilidade')+`<a class="link" href="https://vanderlei3838.github.io/vanderlei-mobilidade/" target="_blank" rel="noopener">▶️ Abrir Vanderlei Mobilidade</a><p class="small">Moto, carro e entrega em Avaré.</p>`}
+function calendario(){const d=new Date();$('panel').innerHTML=head('📅 Calendário')+`<div class="big">${d.getDate()}</div><p style="text-align:center;font-size:20px">${d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}<br>${d.toLocaleDateString('pt-BR',{weekday:'long'})}</p>`}
+/* Instalar */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+$('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}
+else alert('Para instalar: abra este link no Chrome, toque nos ⋮ e em “Instalar aplicativo” / “Adicionar à tela inicial”.')};
+if(matchMedia('(display-mode: standalone)').matches)$('install').textContent='✅ Aplicativo instalado';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
