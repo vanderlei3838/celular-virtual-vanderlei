@@ -1,48 +1,325 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Celular Virtual Vanderlei</title><meta name="theme-color" content="#07112d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Celular Virtual Vanderlei</title><meta name="description" content="Celular virtual gratuito e de código aberto: cada usuário cadastra seu número virtual e liga/manda mensagem para outros usuários online pelo link. Sem chip, só internet."><meta name="theme-color" content="#07112d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(circle at 20% 0,#173b8f,#050914 55%);color:#fff;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:14px 10px 22px}
-h1{font-size:24px;margin:4px 0 2px;text-align:center}.sub{opacity:.85;text-align:center;margin:0 0 10px;font-size:14px}
+h1{font-size:24px;margin:4px 0 2px;text-align:center}.sub{opacity:.88;text-align:center;margin:0 0 10px;font-size:14px;max-width:420px}
 #install{background:linear-gradient(135deg,#f5c542,#ff9f1a);color:#201400;border:0;border-radius:999px;padding:13px 22px;font-weight:900;font-size:16px;box-shadow:0 8px 24px #0008;cursor:pointer;margin-bottom:14px}
-.phone{width:min(400px,96vw);height:min(780px,calc(100dvh - 150px));min-height:600px;background:#05070d;border:3px solid #f5c542;border-radius:44px;padding:10px;box-shadow:0 24px 60px #000c,inset 0 0 0 2px #222}
+.phone{width:min(400px,96vw);height:min(800px,calc(100dvh - 150px));min-height:620px;background:#05070d;border:3px solid #f5c542;border-radius:44px;padding:10px;box-shadow:0 24px 60px #000c,inset 0 0 0 2px #222}
 .screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#0b3b9e,#07112d 55%,#0a6b5e)}
 .screen.w2{background:linear-gradient(160deg,#3b0f6e,#07112d 55%,#8a5a00)}.screen.w3{background:linear-gradient(160deg,#063,#07112d 60%,#123)}
 .notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#05070d;border-radius:999px;z-index:5}
 .status{height:38px;display:flex;justify-content:space-between;align-items:center;padding:8px 18px 0;font-weight:800;font-size:13px;position:relative;z-index:4}
 .view{position:absolute;inset:38px 0 58px;overflow:auto;padding:14px}
-.hidden{display:none!important}.clock{font-size:52px;font-weight:900;text-align:center;margin:22px 0 0;text-shadow:0 4px 18px #000}.date{text-align:center;opacity:.92;margin-bottom:24px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}.app{background:none;border:0;color:#fff;font-weight:700;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
-.ico{width:60px;height:60px;border-radius:17px;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 18px #0007,inset 0 1px 0 #fff8}
-.dock{position:absolute;left:14px;right:14px;bottom:66px;background:#ffffff2b;backdrop-filter:blur(12px);border-radius:26px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hidden{display:none!important}.clock{font-size:46px;font-weight:900;text-align:center;margin:8px 0 0;text-shadow:0 4px 18px #000}.date{text-align:center;opacity:.92;margin-bottom:12px;font-weight:700}
+.mycard{background:#0d1730e8;border:1px solid #f5c54288;border-radius:20px;padding:12px 14px;margin:0 0 16px;text-align:center;box-shadow:0 10px 26px #0007}
+.mycard .lbl{font-size:12px;font-weight:900;letter-spacing:.06em;color:#f5c542;text-transform:uppercase}
+.mycard .num{font-size:32px;font-weight:900;letter-spacing:.04em;margin:2px 0}
+.mycard .who{font-size:14px;opacity:.92;font-weight:700}
+.mycard .acts{display:flex;gap:8px;margin-top:10px}
+.mycard .acts button{flex:1;border:0;border-radius:12px;padding:11px 6px;font-weight:900;font-size:14px;cursor:pointer;background:#1d2c52;color:#fff}
+.mycard .acts button:first-child{background:linear-gradient(135deg,#f5c542,#ff9f1a);color:#201400}
+.online{text-align:center;font-weight:800;font-size:13px;margin:8px 0 0;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;padding-bottom:96px}.app{background:none;border:0;color:#fff;font-weight:700;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ico{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 18px #0007,inset 0 1px 0 #fff8}
+.dock{position:absolute;left:14px;right:14px;bottom:66px;background:#ffffff2b;backdrop-filter:blur(12px);border-radius:26px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;z-index:3}
 .nav{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;justify-content:space-around;align-items:center;background:#0009;z-index:6}.nav button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:8px 22px}
-.panel{background:#0d1730f2;border:1px solid #ffffff2a;border-radius:24px;padding:16px;min-height:100%}.panel h2{margin:2px 0 14px;font-size:24px}
+.panel{background:#0d1730f2;border:1px solid #ffffff2a;border-radius:24px;padding:16px;min-height:100%}.panel h2{margin:2px 0 14px;font-size:24px}.panel h3{margin:18px 0 8px}
 .btn{width:100%;border:0;border-radius:16px;padding:14px;font-weight:900;font-size:16px;background:linear-gradient(135deg,#f5c542,#ff9f1a);color:#201400;cursor:pointer;margin:8px 0}.btn2{background:#1d2c52;color:#fff}.btnG{background:linear-gradient(135deg,#00c853,#009624);color:#fff}.btnR{background:#d32f2f;color:#fff}
 input,textarea{width:100%;border:1px solid #ffffff33;background:#07112d;color:#fff;border-radius:14px;padding:13px;font-size:16px;margin:6px 0}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.keys button{height:62px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:24px;font-weight:800;cursor:pointer}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.keys button{height:60px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:24px;font-weight:800;cursor:pointer}
 .display{font-size:34px;font-weight:900;text-align:center;min-height:48px;word-break:break-all}
-.chat{display:flex;flex-direction:column;gap:8px;min-height:300px}.msg{max-width:82%;padding:10px 12px;border-radius:16px;background:#1d2c52}.msg.me{align-self:flex-end;background:#075e54}.row{display:flex;gap:8px}.row input{flex:1}.row button{border:0;border-radius:14px;background:#00c853;color:#fff;font-weight:900;padding:0 16px}
+.chat{display:flex;flex-direction:column;gap:8px;min-height:260px}.msg{max-width:84%;padding:10px 12px;border-radius:16px;background:#1d2c52;word-break:break-word}.msg.me{align-self:flex-end;background:#075e54}
+.msg .del{display:block;margin-top:6px;background:#d32f2f;color:#fff;border:0;border-radius:9px;padding:5px 9px;font-weight:800;cursor:pointer}
+.row{display:flex;gap:8px}.row input{flex:1}.row button{border:0;border-radius:14px;background:#00c853;color:#fff;font-weight:900;padding:0 16px;cursor:pointer}
+.userRow{display:flex;align-items:center;gap:10px;background:#16244a;border-radius:16px;padding:11px 12px;margin:8px 0}
+.userRow .info{flex:1;min-width:0}.userRow .nm{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.userRow .nu{font-size:13px;opacity:.88;font-weight:700}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#00e676;margin-right:5px}
+.userRow button{border:0;border-radius:12px;padding:10px 11px;font-weight:900;cursor:pointer;background:#1d2c52;color:#fff}
+.userRow button.call{background:linear-gradient(135deg,#00c853,#009624)}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photos div,.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:pointer}
 video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000;border-radius:18px}.scene{height:320px;border-radius:18px;background:linear-gradient(#57b6ff 55%,#168a4c 56%);display:grid;place-items:center;font-size:90px}
 .calcD{font-size:42px;text-align:right;background:#07112d;border-radius:16px;padding:16px;min-height:76px;word-break:break-all}.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.calc button{height:58px;border:0;border-radius:16px;background:#1d2c52;color:#fff;font-size:21px;font-weight:900}.calc .op{background:#f5c542;color:#201400}
 .note{background:#16244a;border-radius:16px;padding:12px;margin:10px 0}.note button{float:right;background:#d32f2f;color:#fff;border:0;border-radius:10px;padding:6px 10px}
-.link{display:block;background:#16244a;color:#fff;text-decoration:none;border-radius:16px;padding:15px;margin:10px 0;font-weight:800}.small{font-size:13px;opacity:.85;line-height:1.45}.big{font-size:46px;font-weight:900;text-align:center}
+.link{display:block;background:#16244a;color:#fff;text-decoration:none;border-radius:16px;padding:15px;margin:10px 0;font-weight:800}.small{font-size:13px;opacity:.88;line-height:1.45}.big{font-size:46px;font-weight:900;text-align:center}
+.warn{background:#3a2b00;border:1px solid #f5c542;border-radius:16px;padding:12px;font-size:14px;line-height:1.45;margin:10px 0}
 select{width:100%;padding:13px;border-radius:14px;font-size:16px}
+.overlay{position:absolute;inset:0;background:#050914f5;z-index:20;display:flex;flex-direction:column;justify-content:center;padding:24px 20px;overflow:auto}
+.overlay h2{text-align:center;font-size:27px;margin:6px 0}.overlay .center{text-align:center}
+.callNum{font-size:30px;font-weight:900;text-align:center;margin:8px 0}.callBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.callBtns button{border:0;border-radius:18px;padding:17px 8px;font-size:17px;font-weight:900;cursor:pointer;color:#fff}
+#toast{position:absolute;left:16px;right:16px;bottom:70px;background:#0d1730f5;border:1px solid #f5c542;color:#fff;border-radius:16px;padding:13px;font-weight:800;text-align:center;z-index:30;box-shadow:0 14px 34px #000a}
 </style></head><body>
-<h1>📱 Celular Virtual Vanderlei</h1><p class="sub">Um celular dentro do seu celular — protótipo para testar</p>
+<h1>📱 Celular Virtual Vanderlei</h1><p class="sub">Cada usuário com seu <b>número virtual</b> cadastrado. Sem chip e sem número real: é número interno do app, só pela internet.</p>
 <button id="install">⬇️ Instalar aplicativo</button>
 <div class="phone"><div class="screen" id="screen"><div class="notch"></div>
-<div class="status"><span id="stime">--:--</span><span>📶 5G&nbsp; 🔋100%</span></div>
+<div class="status"><span id="stime">--:--</span><span id="netStatus">📶 conectando…</span></div>
 
-<section class="view" id="home"><div class="clock" id="clock">--:--</div><div class="date" id="date"></div><div class="grid" id="grid"></div>
+<section class="view" id="home"><div class="clock" id="clock">--:--</div><div class="date" id="date"></div>
+<div class="mycard" id="myCard"></div>
+<div class="grid" id="grid"></div>
 <div class="dock" id="dock"></div></section>
 
 <section class="view hidden" id="appView"><div class="panel" id="panel"></div></section>
+
+<div class="overlay hidden" id="registerBox">
+  <div class="center" style="font-size:54px">📱</div>
+  <h2>Cadastre seu número virtual</h2>
+  <p class="center small">Quem abrir este link cadastra nome/apelido e ganha um número virtual próprio dentro do Celular Virtual. <b>Não é chip e não liga para telefone real.</b> Precisa de internet.</p>
+  <label><b>Seu nome ou apelido</b><input id="regName" maxlength="30" placeholder="Ex.: Vanderlei" autocomplete="name"></label>
+  <p class="center" style="margin:12px 0 0">Seu número virtual será:</p>
+  <div class="callNum" id="regNumber">----</div>
+  <label><b>Quer escolher os 4 últimos números? (opcional)</b><input id="regFinal" inputmode="numeric" maxlength="4" placeholder="Ex.: 3838"></label>
+  <button class="btn btn2" onclick="applyRegFinal()">Usar esse final</button>
+  <button class="btn btn2" onclick="regenNumber()">🎲 Gerar outro número</button>
+  <button class="btn btnG" onclick="finishRegister()">✅ Cadastrar meu número</button>
+  <p class="small center">O cadastro fica salvo neste aparelho. Não pedimos seu número real de celular.</p>
+</div>
+
+<div class="overlay hidden" id="callBox">
+  <div class="center" style="font-size:64px">📞</div>
+  <h2 id="callTitle">Chamada</h2>
+  <div class="callNum" id="callPeer"></div>
+  <p class="center" id="callStatus"></p>
+  <div class="big" id="callTimer">00:00</div>
+  <div class="callBtns" id="callBtns"></div>
+  <audio id="remoteAudio" autoplay playsinline></audio>
+</div>
+
+<div id="toast" class="hidden"></div>
 <div class="nav"><button onclick="back()" aria-label="Voltar">◀</button><button onclick="goHome()" aria-label="Início">●</button><button onclick="goHome()" aria-label="Apps">▦</button></div>
 </div></div>
-<p class="small" style="max-width:400px;text-align:center">Protótipo: telefone e WhatsApp são simulados aqui dentro. Câmera só liga se você apertar o botão dela.</p>
+<p class="small" style="max-width:420px;text-align:center">Número virtual interno: liga e manda mensagem só para outro usuário online neste link. Sem chip, sem ligação para telefone real e sem chamada com o app fechado.</p>
 <script>
 const $=id=>document.getElementById(id);
+const APP_LINK='https://vanderlei3838.github.io/celular-virtual-vanderlei/?v=2';
+const CODE_LINK='https://github.com/vanderlei3838/celular-virtual-vanderlei';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function fmtNum(n){n=String(n||'').replace(/\D/g,'');return n.length===8?n.slice(0,4)+'-'+n.slice(4):n}
+let toastT=null;window.__cvLog=[];
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add('hidden'),4200)}
+/* ===== cadastro / número virtual ===== */
+let profile=null;
+try{profile=JSON.parse(localStorage.getItem('cv_profile')||'null')}catch(e){profile=null}
+let pendingNumber='';
+function randomNumber(final4){
+  const head=String(1000+Math.floor(Math.random()*9000));
+  const tail=final4&&/^\d{4}$/.test(final4)?final4:String(Math.floor(Math.random()*10000)).padStart(4,'0');
+  return head+tail;
+}
+function numberTakenOnline(number,exceptId){
+  for(const u of presence.values()){if(u.number===number&&u.id!==exceptId)return true}
+  return false;
+}
+function freshNumber(final4,exceptId){
+  for(let i=0;i<200;i++){const n=randomNumber(final4);if(!numberTakenOnline(n,exceptId))return n}
+  return randomNumber(final4);
+}
+function saveProfile(){localStorage.setItem('cv_profile',JSON.stringify(profile));renderMyCard()}
+function renderMyCard(){
+  const e=$('myCard');if(!e)return;
+  if(!profile){e.innerHTML='<div class="lbl">Meu número virtual</div><div class="num">sem cadastro</div><div class="who">Cadastre para ligar e mandar mensagem</div>';return}
+  const others=onlineUsers().length;
+  e.innerHTML='<div class="lbl">Meu número virtual</div><div class="num">'+fmtNum(profile.number)+'</div>'+
+  '<div class="who">'+esc(profile.name)+' • '+(ws&&ws.readyState===1?'🟢 online':'conectando…')+'</div>'+
+  '<div class="acts"><button onclick="copyMyNumber()">📋 Copiar número</button><button onclick="shareApp()">🔗 Compartilhar link</button></div>'+
+  '<div class="online">'+(others?('🟢 '+others+(others===1?' outro usuário online':' outros usuários online')):'Nenhum outro usuário online agora')+'</div>';
+}
+async function copyText(t,ok){
+  try{await navigator.clipboard.writeText(t);toast(ok||'Copiado ✅');return true}catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  let done=false;try{done=document.execCommand('copy')}catch(e){}
+  ta.remove();toast(done?(ok||'Copiado ✅'):'Não consegui copiar neste aparelho');return done;
+}
+function copyMyNumber(){if(profile)copyText(fmtNum(profile.number),'Meu número virtual copiado ✅')}
+async function shareApp(){
+  const text='📱 Celular Virtual Vanderlei\nAbre o link, cadastra seu nome e ganha seu número virtual para ligar e mandar mensagem dentro do app.'+(profile?'\nMeu número virtual: '+fmtNum(profile.number):'')+'\n'+APP_LINK;
+  if(navigator.share){try{await navigator.share({title:'Celular Virtual Vanderlei',text:text,url:APP_LINK});return}catch(e){if(e&&e.name==='AbortError')return}}
+  copyText(text,'Link copiado para compartilhar ✅');
+}
+function showRegister(){
+  if(!pendingNumber)pendingNumber=freshNumber();
+  $('regNumber').textContent=fmtNum(pendingNumber);
+  $('registerBox').classList.remove('hidden');
+}
+function regenNumber(){pendingNumber=freshNumber();$('regFinal').value='';$('regNumber').textContent=fmtNum(pendingNumber)}
+function applyRegFinal(){
+  const f=$('regFinal').value.replace(/\D/g,'');
+  if(!/^\d{4}$/.test(f)){alert('Digite 4 números para o final.');return}
+  const head=pendingNumber?pendingNumber.slice(0,4):String(1000+Math.floor(Math.random()*9000));
+  let candidate=head+f;
+  if(numberTakenOnline(candidate)){
+    candidate=freshNumber(f);
+    if(numberTakenOnline(candidate)){alert('Esse final já está em uso por alguém online. Gere outro número.');return}
+    toast('Final mantido, começo trocado para não repetir número online');
+  }
+  pendingNumber=candidate;$('regNumber').textContent=fmtNum(pendingNumber);
+}
+function finishRegister(){
+  const name=$('regName').value.trim().slice(0,30);
+  if(!name){alert('Digite seu nome ou apelido.');$('regName').focus();return}
+  if(!pendingNumber||numberTakenOnline(pendingNumber))pendingNumber=freshNumber();
+  profile={id:uid(),name:name,number:pendingNumber};
+  saveProfile();
+  $('registerBox').classList.add('hidden');
+  joinInbox();trackPresence();renderMyCard();
+  toast('✅ Número virtual cadastrado: '+fmtNum(profile.number));
+}
+
+/* ===== tempo real (Supabase Realtime, plano gratuito) =====
+   Presença em canal geral + caixa de entrada por número virtual.
+   Sem histórico no servidor: só recebe quem está online com o app aberto. */
+const SB_URL='https://xywctcphvuytgbcrgrlb.supabase.co';
+const SB_KEY='sb_publishable_V661I0EwzQBClYjP2W0hFw_ajPCGdop';
+const GLOBAL_TOPIC='realtime:celular-virtual:geral';
+function inboxTopic(number){return 'realtime:celular-virtual:inbox:'+String(number).replace(/\D/g,'')}
+let ws=null,wsRef=0,wsRetry=0,joinedTopics=new Set(),joinWaiters=new Map(),keepTopics=new Set(),leaveTimers=new Map(),leavingTopics=new Map();
+let presence=new Map();
+function setNet(txt){const e=$('netStatus');if(e)e.textContent=txt;renderMyCard()}
+function onlineUsers(){
+  const byNumber=new Map();
+  for(const u of presence.values()){
+    if(profile&&u.id===profile.id)continue;
+    if(!byNumber.has(u.number))byNumber.set(u.number,u);
+  }
+  return [...byNumber.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+}
+function findOnline(number){
+  number=String(number||'').replace(/\D/g,'');
+  for(const u of presence.values()){if(u.number===number&&(!profile||u.id!==profile.id))return u}
+  return null;
+}
+function wsSend(obj){if(ws&&ws.readyState===1){ws.send(JSON.stringify(obj));return true}return false}
+async function joinTopic(topic){
+  if(leavingTopics.has(topic))await leavingTopics.get(topic);
+  if(joinedTopics.has(topic))return true;
+  if(joinWaiters.has(topic))return joinWaiters.get(topic).promise;
+  let resolveFn;
+  const promise=new Promise(res=>{resolveFn=res});
+  wsRef++;
+  const waiter={promise:promise,resolve:resolveFn,ref:String(wsRef),timer:setTimeout(()=>{joinWaiters.delete(topic);resolveFn(false)},6000)};
+  joinWaiters.set(topic,waiter);
+  const ok=wsSend({topic:topic,event:'phx_join',payload:{access_token:SB_KEY,config:{broadcast:{self:false,ack:false},presence:{key:profile?profile.id:'visitante-'+uid()},private:false}},ref:waiter.ref,join_ref:waiter.ref});
+  if(!ok){clearTimeout(waiter.timer);joinWaiters.delete(topic);resolveFn(false)}
+  return promise;
+}
+function leaveTopic(topic){
+  if(profile&&topic===inboxTopic(profile.number))return;
+  if(topic===GLOBAL_TOPIC||keepTopics.has(topic))return;
+  if(leavingTopics.has(topic))return;
+  joinedTopics.delete(topic);
+  let resolveFn;
+  const promise=new Promise(res=>{resolveFn=res});
+  promise._resolve=resolveFn;leavingTopics.set(topic,promise);
+  wsRef++;wsSend({topic:topic,event:'phx_leave',payload:{},ref:String(wsRef)});
+  setTimeout(()=>{if(leavingTopics.get(topic)===promise){leavingTopics.delete(topic);resolveFn()}},3000);
+  promise.then(()=>{if(leavingTopics.get(topic)===promise)leavingTopics.delete(topic)});
+}
+function trackPresence(){
+  if(!profile||!joinedTopics.has(GLOBAL_TOPIC))return;
+  wsRef++;
+  wsSend({topic:GLOBAL_TOPIC,event:'presence',payload:{type:'presence',event:'track',payload:{id:profile.id,name:profile.name,number:profile.number}},ref:String(wsRef)});
+}
+function joinInbox(){if(profile)joinTopic(inboxTopic(profile.number))}
+async function broadcastTo(number,event,payload){
+  if(!ws||ws.readyState!==1)return false;
+  const topic=inboxTopic(number);
+  if(leaveTimers.has(topic)){clearTimeout(leaveTimers.get(topic));leaveTimers.delete(topic)}
+  const joined=await joinTopic(topic);
+  if(!joined)return false;
+  wsRef++;
+  const ok=wsSend({topic:topic,event:'broadcast',payload:{type:'broadcast',event:event,payload:payload},ref:String(wsRef)});window.__cvLog.push('send '+event+' bytes='+JSON.stringify(payload).length+' ok='+ok);
+  if(ok&&!keepTopics.has(topic)){if(leaveTimers.has(topic))clearTimeout(leaveTimers.get(topic));leaveTimers.set(topic,setTimeout(()=>{leaveTimers.delete(topic);leaveTopic(topic)},400))}
+  return ok;
+}
+function parsePresenceMetas(obj,into){
+  if(!obj)return;
+  for(const key of Object.keys(obj)){
+    const metas=(obj[key]&&obj[key].metas)||[];
+    for(const m of metas){
+      if(m&&m.id&&m.number)into.set(String(m.id),{id:String(m.id),name:String(m.name||'Usuário').slice(0,30),number:String(m.number).replace(/\D/g,'')});
+    }
+  }
+}
+function afterPresenceChange(){
+  renderMyCard();
+  if(current==='telefone')telefone(true);
+  if(current==='mensagens'&&!currentChat)mensagens(true);
+  checkNumberCollision();
+}
+let fixingCollision=false;
+function checkNumberCollision(){
+  if(!profile||fixingCollision)return;
+  const other=[...presence.values()].find(u=>u.number===profile.number&&u.id!==profile.id);
+  if(!other)return;
+  /* Dois aparelhos com o mesmo número online: um deles troca sozinho
+     (decisão igual nos dois lados, pelo id) para o número continuar único. */
+  if(profile.id<other.id)return;
+  fixingCollision=true;
+  const old=profile.number;
+  profile.number=freshNumber(null,profile.id);
+  saveProfile();
+  const oldTopic=inboxTopic(old);
+  keepTopics.delete(oldTopic);
+  wsRef++;wsSend({topic:oldTopic,event:'phx_leave',payload:{},ref:String(wsRef)});
+  joinedTopics.delete(oldTopic);
+  joinInbox();trackPresence();
+  toast('Seu número repetiu com outro usuário online e foi trocado para '+fmtNum(profile.number));
+  setTimeout(()=>{fixingCollision=false},1500);
+}
+function connectServer(){
+  try{ws=new WebSocket(SB_URL.replace('https://','wss://')+'/realtime/v1/websocket?apikey='+SB_KEY+'&vsn=1.0.0')}
+  catch(e){setNet('📶 sem servidor');return}
+  ws.onopen=async()=>{
+    wsRetry=0;joinedTopics=new Set();joinWaiters=new Map();
+    await joinTopic(GLOBAL_TOPIC);
+    if(profile){await joinTopic(inboxTopic(profile.number));trackPresence()}
+    setNet('📶 online');
+    clearInterval(connectServer._hb);
+    connectServer._hb=setInterval(()=>{if(ws&&ws.readyState===1){wsRef++;wsSend({topic:'phoenix',event:'heartbeat',payload:{},ref:String(wsRef)})}},25000);
+  };
+  ws.onmessage=ev=>{
+    let m;try{m=JSON.parse(ev.data)}catch(e){return} window.__cvLog.push((m.topic||'')+' '+(m.event||''));if(window.__cvLog.length>80)window.__cvLog.shift();
+    const topic=m.topic||'';
+    if(m.event==='phx_close'){
+      joinedTopics.delete(topic);
+      const lp=leavingTopics.get(topic);
+      if(lp){leavingTopics.delete(topic);if(lp._resolve)lp._resolve()}
+      return;
+    }
+    if(m.event==='phx_reply'&&m.payload&&m.payload.status==='ok'){
+      const w=joinWaiters.get(topic);
+      if(w&&String(m.ref)===w.ref){
+        joinedTopics.add(topic);
+        clearTimeout(w.timer);joinWaiters.delete(topic);w.resolve(true);
+        if(topic===GLOBAL_TOPIC)trackPresence();
+      }
+      return;
+    }
+    if(topic===GLOBAL_TOPIC&&(m.event==='presence_state'||m.event==='presence_diff')){
+      if(m.event==='presence_state'){presence=new Map();parsePresenceMetas(m.payload,presence)}
+      else{
+        parsePresenceMetas((m.payload||{}).joins,presence);
+        const leaves=new Map();parsePresenceMetas((m.payload||{}).leaves,leaves);
+        for(const id of leaves.keys())presence.delete(id);
+      }
+      afterPresenceChange();return;
+    }
+    if(m.event!=='broadcast'||!m.payload)return;
+    if(!profile||topic!==inboxTopic(profile.number))return;
+    handleIncoming(m.payload.event,m.payload.payload||{});
+  };
+  ws.onclose=()=>{
+    clearInterval(connectServer._hb);
+    joinedTopics=new Set();presence=new Map();leavingTopics.clear();for(const t of leaveTimers.values())clearTimeout(t);leaveTimers.clear();
+    setNet('📶 reconectando…');
+    wsRetry=Math.min(wsRetry+1,6);
+    setTimeout(connectServer,2000*wsRetry);
+  };
+  ws.onerror=()=>{try{ws.close()}catch(e){}};
+}
+/* ===== tela inicial / apps ===== */
 const APPS=[
 ['telefone','Telefone','📞','linear-gradient(135deg,#00c853,#00695c)'],
-['whats','WhatsApp','💬','linear-gradient(135deg,#25d366,#128c7e)'],
+['mensagens','Mensagens','💬','linear-gradient(135deg,#25d366,#128c7e)'],
 ['camera','Câmera','📷','linear-gradient(135deg,#90a4ae,#37474f)'],
 ['fotos','Fotos','🖼️','linear-gradient(135deg,#ffb300,#fb8c00)'],
 ['relogio','Relógio','⏰','linear-gradient(135deg,#263238,#000)'],
@@ -53,8 +330,8 @@ const APPS=[
 ['jogos','Jogos','🎮','linear-gradient(135deg,#00acc1,#006064)'],
 ['mobilidade','Mobilidade','🏍️','linear-gradient(135deg,#3949ab,#1a237e)'],
 ['calendario','Calendário','📅','linear-gradient(135deg,#e53935,#8e0000)']];
-function tile(a){return `<button class="app" onclick="openApp('${a[0]}')"><span class="ico" style="background:${a[3]}">${a[2]}</span>${a[1]}</button>`}
-$('grid').innerHTML=APPS.map(tile).join('');
+function tile(a){return '<button class="app" onclick="openApp(\''+a[0]+'\')"><span class="ico" style="background:'+a[3]+'">'+a[2]+'</span>'+a[1]+'</button>'}
+$('grid').innerHTML=APPS.slice(4).map(tile).join('');
 $('dock').innerHTML=APPS.slice(0,4).map(tile).join('');
 function tick(){const d=new Date(),h=String(d.getHours()).padStart(2,'0'),m=String(d.getMinutes()).padStart(2,'0'),s=String(d.getSeconds()).padStart(2,'0');
 $('clock').textContent=h+':'+m;$('stime').textContent=h+':'+m;
@@ -63,31 +340,346 @@ const e=$('liveClock');if(e)e.textContent=h+':'+m+':'+s;}
 setInterval(tick,1000);tick();
 let current='home';
 function show(id){$('home').classList.toggle('hidden',id!=='home');$('appView').classList.toggle('hidden',id==='home');current=id}
-function goHome(){stopCam();show('home')}
-function back(){goHome()}
+function goHome(){stopCam();currentChat=null;show('home');renderMyCard()}
+function back(){if(current==='mensagens'&&currentChat){currentChat=null;mensagens();return}goHome()}
 let stream=null;function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
-function openApp(id){stopCam();show(id);({telefone,whats,camera,fotos,relogio,calc,notas,ajustes,vanderlei,jogos,mobilidade,calendario}[id])()}
-function head(t){return `<h2>${t}</h2>`}
-/* Telefone */
-let num='',callTimer=null;
-function telefone(){$('panel').innerHTML=head('📞 Telefone')+`<div class="display" id="num">${num||'Digite o número'}</div><div class="keys">${'123456789*0#'.split('').map(k=>`<button onclick="key('${k}')">${k}</button>`).join('')}</div>
-<button class="btn btnG" onclick="call()">📞 Ligar (simulado)</button><button class="btn btn2" onclick="num=num.slice(0,-1);telefone()">⌫ Apagar</button><div id="callBox"></div>`}
-function key(k){num+=k;$('num').textContent=num}
-function call(){if(!num){alert('Digite um número primeiro');return}let s=0;$('callBox').innerHTML=`<p class="big">📞</p><p style="text-align:center">Ligando para <b>${num}</b>…<br><span id="ct">00:00</span></p><button class="btn btnR" onclick="endCall()">Desligar</button>`;
-clearInterval(callTimer);callTimer=setInterval(()=>{s++;const e=$('ct');if(e)e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}
-function endCall(){clearInterval(callTimer);$('callBox').innerHTML='<p style="text-align:center">Chamada encerrada ✅</p>'}
-/* WhatsApp simulado */
-let msgs=JSON.parse(localStorage.getItem('cv_msgs')||'[{"t":"Oi! Este é o WhatsApp simulado do celular virtual 👋","me":0}]');
-function whats(){$('panel').innerHTML=head('💬 WhatsApp <span class="small">(simulado)</span>')+`<div class="chat" id="chat">${msgs.map(m=>`<div class="msg ${m.me?'me':''}">${m.t}</div>`).join('')}</div>
-<div class="row"><input id="wmsg" placeholder="Mensagem" onkeydown="if(event.key==='Enter')sendW()"><button onclick="sendW()">➤</button></div>
-<a class="link" href="https://wa.me/5514991079747" target="_blank" rel="noopener">Abrir WhatsApp real da Vanderlei Apps</a>`}
-function sendW(){const v=$('wmsg').value.trim();if(!v)return;msgs.push({t:v.replace(/</g,'&lt;'),me:1});localStorage.setItem('cv_msgs',JSON.stringify(msgs));whats();
-setTimeout(()=>{msgs.push({t:'Recebido! ✅ (resposta simulada)',me:0});localStorage.setItem('cv_msgs',JSON.stringify(msgs));if(current==='whats')whats()},700)}
-/* Câmera + Fotos */
-let shots=JSON.parse(localStorage.getItem('cv_shots')||'[]');
-function camera(){$('panel').innerHTML=head('📷 Câmera')+`<div id="camBox"><div class="scene">🏍️</div></div>
-<button class="btn" onclick="startCam()">▶️ Ligar câmera de verdade</button>
-<button class="btn btnG" onclick="snap()">📸 Tirar foto</button><p class="small">Sem ligar, a foto sai da cena de exemplo. A foto vai para o app Fotos.</p>`}
+function openApp(id){
+  if(!profile){showRegister();toast('Cadastre seu número virtual primeiro');return}
+  stopCam();show(id);
+  ({telefone:telefone,mensagens:mensagens,camera:camera,fotos:fotos,relogio:relogio,calc:calc,notas:notas,ajustes:ajustes,vanderlei:vanderlei,jogos:jogos,mobilidade:mobilidade,calendario:calendario}[id])();
+}
+function head(t){return '<h2>'+t+'</h2>'}
+function userRows(withMsg){
+  const users=onlineUsers();
+  if(!users.length)return '<p class="small">Nenhum outro usuário online agora. Compartilhe o link: quem abrir e cadastrar aparece aqui.</p>';
+  return users.map(u=>'<div class="userRow"><div class="info"><div class="nm"><span class="dot"></span>'+esc(u.name)+'</div><div class="nu">Número virtual '+fmtNum(u.number)+'</div></div>'+
+    (withMsg?'<button onclick="chatWith(\''+u.number+'\',\''+esc(u.name).replace(/'/g,'')+'\')">💬 Mensagem</button>':'')+
+    '<button class="call" onclick="startCall(\''+u.number+'\')">📞 Ligar</button></div>').join('');
+}
+
+/* ===== Telefone interno pelo número virtual ===== */
+let dialNum='';
+function telefone(keepDial){
+  if(!keepDial&&current!=='telefone')dialNum='';
+  $('panel').innerHTML=head('📞 Telefone')+
+  '<div class="mycard" style="margin-bottom:10px"><div class="lbl">Meu número virtual</div><div class="num">'+fmtNum(profile.number)+'</div><div class="who">'+esc(profile.name)+'</div>'+
+  '<div class="acts"><button onclick="copyMyNumber()">📋 Copiar número</button><button onclick="shareApp()">🔗 Compartilhar link</button></div></div>'+
+  '<p class="small">Disque o <b>número virtual</b> de outro usuário online neste app. Não liga para chip nem telefone real.</p>'+
+  '<div class="display" id="dialDisplay">'+(dialNum?fmtNum(dialNum):'Digite o número')+'</div>'+
+  '<div class="keys">'+'123456789'.split('').map(k=>'<button onclick="dialKey(\''+k+'\')">'+k+'</button>').join('')+
+  '<button onclick="dialNum=dialNum.slice(0,-1);telefone(true)" aria-label="Apagar">⌫</button><button onclick="dialKey(\'0\')">0</button><button onclick="dialNum=\'\';telefone(true)" aria-label="Limpar">C</button></div>'+
+  '<button class="btn btnG" onclick="dialCall()">📞 Ligar para esse número virtual</button>'+
+  '<h3>🟢 Usuários online agora</h3>'+userRows(false);
+}
+function dialKey(k){if(dialNum.length<8)dialNum+=k;const e=$('dialDisplay');if(e)e.textContent=fmtNum(dialNum)}
+function dialCall(){
+  const n=dialNum.replace(/\D/g,'');
+  if(n.length!==8){alert('Digite o número virtual completo: 8 números.');return}
+  if(profile&&n===profile.number){alert('Esse é o seu próprio número virtual.');return}
+  if(!findOnline(n)){alert('Esse número não está online agora no Celular Virtual. A pessoa precisa abrir o link e estar com o app aberto.');return}
+  startCall(n);
+}
+
+/* ===== Mensagens internas por número virtual ===== */
+let convs={};try{convs=JSON.parse(localStorage.getItem('cv_convs')||'{}')}catch(e){convs={}}
+let blocked=[];try{blocked=JSON.parse(localStorage.getItem('cv_blocked')||'[]')}catch(e){blocked=[]}
+let currentChat=null;
+function saveConvs(){localStorage.setItem('cv_convs',JSON.stringify(convs))}
+function saveBlocked(){localStorage.setItem('cv_blocked',JSON.stringify(blocked))}
+function isBlocked(number){return blocked.includes(String(number).replace(/\D/g,''))}
+function mensagens(){
+  currentChat=null;
+  const convNums=Object.keys(convs);
+  let html=head('💬 Mensagens')+
+  '<p class="small">Mensagem interna pelo <b>número virtual</b>, só entre usuários online com o app aberto. Sem histórico no servidor: quem abrir depois pode não ver mensagens antigas.</p>'+
+  '<h3>🟢 Usuários online agora</h3>'+userRows(true);
+  if(convNums.length){
+    html+='<h3>Conversas neste aparelho</h3>'+convNums.map(n=>{
+      const c=convs[n],last=c.msgs[c.msgs.length-1];
+      return '<div class="userRow"><div class="info"><div class="nm">'+(findOnline(n)?'<span class="dot"></span>':'')+esc(c.name||'Usuário')+'</div><div class="nu">'+fmtNum(n)+(last?' • '+esc(last.t.slice(0,40)):'')+'</div></div>'+
+      '<button onclick="chatWith(\''+n+'\',\''+esc(c.name||'Usuário').replace(/'/g,'')+'\')">Abrir</button></div>';
+    }).join('');
+  }
+  if(blocked.length){
+    html+='<h3>🚫 Números bloqueados</h3>'+blocked.map(n=>'<div class="userRow"><div class="info"><div class="nm">'+fmtNum(n)+'</div></div><button onclick="unblockNumber(\''+n+'\')">Desbloquear</button></div>').join('');
+  }
+  $('panel').innerHTML=html;
+}
+function chatWith(number,name){
+  number=String(number).replace(/\D/g,'');
+  currentChat=number;
+  if(!convs[number])convs[number]={name:name||'Usuário',msgs:[]};
+  if(name)convs[number].name=name;
+  saveConvs();renderChat();
+}
+function renderChat(){
+  const number=currentChat;if(!number)return;
+  const c=convs[number]||{name:'Usuário',msgs:[]};
+  const online=!!findOnline(number);
+  $('panel').innerHTML=head('💬 '+esc(c.name))+
+  '<p class="small">Número virtual <b>'+fmtNum(number)+'</b> • '+(online?'🟢 online agora':'⚪ offline agora — só recebe com o app aberto')+'</p>'+
+  '<div class="chat" id="chatBox">'+(c.msgs.length?c.msgs.map(m=>'<div class="msg '+(m.me?'me':'')+'">'+esc(m.t)+(m.me?'<button class="del" onclick="deleteMyMsg(\''+number+'\',\''+m.id+'\')">🗑️ Apagar</button>':'')+'</div>').join(''):'<p class="small">Nenhuma mensagem ainda nesta conversa.</p>')+'</div>'+
+  '<div class="row"><input id="msgInput" placeholder="Mensagem" maxlength="500" onkeydown="if(event.key===\'Enter\')sendMsg()"><button onclick="sendMsg()">➤ Enviar</button></div>'+
+  '<button class="btn btn2" onclick="startCall(\''+number+'\')">📞 Ligar para '+fmtNum(number)+'</button>'+
+  (isBlocked(number)?'<button class="btn btn2" onclick="unblockNumber(\''+number+'\');renderChat()">Desbloquear este número</button>'
+                     :'<button class="btn btnR" onclick="blockNumber(\''+number+'\')">🚫 Bloquear este número</button>')+
+  '<button class="btn btn2" onclick="mensagens()">◀ Voltar para conversas</button>';
+  const box=$('chatBox');if(box)box.scrollTop=box.scrollHeight;
+}
+async function sendMsg(){
+  const number=currentChat;if(!number)return;
+  const input=$('msgInput'),text=input.value.trim().slice(0,500);
+  if(!text)return;
+  if(isBlocked(number)){alert('Você bloqueou esse número. Desbloqueie para mandar mensagem.');return}
+  if(!findOnline(number)){alert('Essa pessoa está offline agora. Sem histórico no servidor, a mensagem só chega com o app dela aberto.');return}
+  const msg={id:uid(),t:text,me:1,ts:Date.now()};
+  if(!convs[number])convs[number]={name:'Usuário',msgs:[]};
+  convs[number].msgs.push(msg);saveConvs();input.value='';renderChat();
+  const ok=await broadcastTo(number,'msg',{id:msg.id,text:text,fromId:profile.id,fromName:profile.name,fromNumber:profile.number,toNumber:number,ts:msg.ts});
+  if(!ok)toast('⚠️ Não consegui enviar agora. Confira sua internet.');
+}
+async function deleteMyMsg(number,id){
+  const c=convs[number];if(!c)return;
+  c.msgs=c.msgs.filter(m=>!(m.id===id&&m.me));saveConvs();renderChat();
+  if(findOnline(number))await broadcastTo(number,'msg-delete',{id:id,fromId:profile.id,fromNumber:profile.number,toNumber:number});
+  toast('Mensagem apagada 🗑️');
+}
+function blockNumber(number){
+  number=String(number).replace(/\D/g,'');
+  if(!blocked.includes(number)){blocked.push(number);saveBlocked()}
+  toast('Número '+fmtNum(number)+' bloqueado neste aparelho 🚫');
+  if(currentChat===number)renderChat();else if(current==='mensagens')mensagens();
+}
+function unblockNumber(number){
+  blocked=blocked.filter(n=>n!==String(number).replace(/\D/g,''));saveBlocked();
+  toast('Número desbloqueado');
+  if(current==='mensagens'&&!currentChat)mensagens();
+}
+function receiveMsg(p){
+  const from=String(p.fromNumber||'').replace(/\D/g,'');
+  if(!from||from===profile.number||isBlocked(from))return;
+  const text=String(p.text||'').slice(0,500);if(!text)return;
+  if(!convs[from])convs[from]={name:String(p.fromName||'Usuário').slice(0,30),msgs:[]};
+  convs[from].name=String(p.fromName||convs[from].name).slice(0,30);
+  if(p.id&&convs[from].msgs.some(m=>m.id===p.id))return;
+  convs[from].msgs.push({id:p.id||uid(),t:text,me:0,ts:p.ts||Date.now()});
+  if(convs[from].msgs.length>200)convs[from].msgs=convs[from].msgs.slice(-200);
+  saveConvs();
+  if(current==='mensagens'&&currentChat===from)renderChat();
+  else{toast('💬 '+convs[from].name+' ('+fmtNum(from)+'): '+text.slice(0,80));if(navigator.vibrate)navigator.vibrate(120)}
+}
+function receiveMsgDelete(p){
+  const from=String(p.fromNumber||'').replace(/\D/g,'');
+  const c=convs[from];if(!c)return;
+  const before=c.msgs.length;
+  c.msgs=c.msgs.filter(m=>!(m.id===p.id&&!m.me));
+  if(c.msgs.length!==before){saveConvs();if(current==='mensagens'&&currentChat===from)renderChat()}
+}
+/* ===== chamada de voz interna (WebRTC, sinalização pelo Realtime) ===== */
+let call=null,pendingOffer=null,ringTimer=null,ringCtx=null;
+function ringStart(){
+  ringStop();
+  try{
+    ringCtx=ringCtx||new(window.AudioContext||window.webkitAudioContext)();
+    if(ringCtx.state==='suspended')ringCtx.resume();
+    const beep=()=>{try{const t=ringCtx.currentTime,o=ringCtx.createOscillator(),g=ringCtx.createGain();
+      o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.22,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.45);
+      o.connect(g).connect(ringCtx.destination);o.start(t);o.stop(t+.5)}catch(e){}};
+    beep();ringTimer=setInterval(beep,1400);
+  }catch(e){}
+  if(navigator.vibrate)navigator.vibrate([300,200,300,200,300]);
+}
+function ringStop(){if(ringTimer){clearInterval(ringTimer);ringTimer=null}if(navigator.vibrate)navigator.vibrate(0)}
+function showCall(title,peer,status,buttons){
+  $('callTitle').textContent=title;
+  $('callPeer').textContent=peer;
+  $('callStatus').textContent=status;
+  $('callBtns').innerHTML=buttons;
+  $('callBox').classList.remove('hidden');
+}
+function hideCall(){$('callBox').classList.add('hidden');$('callTimer').textContent='00:00'}
+function callButtonsInCall(){
+  return '<button style="background:#1d2c52" onclick="toggleMute()" id="muteBtn">🔇 Mudo</button>'+
+         '<button style="background:#d32f2f" onclick="endCall(true)">📴 Desligar</button>';
+}
+function startCallTimer(){
+  if(!call||call.timer)return;
+  call.startedAt=Date.now();
+  call.timer=setInterval(()=>{
+    const s=Math.floor((Date.now()-call.startedAt)/1000);
+    $('callTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  },500);
+}
+function newPeerConnection(){
+  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});
+  pc.ontrack=ev=>{const a=$('remoteAudio');if(ev.streams&&ev.streams[0])a.srcObject=ev.streams[0];a.play().catch(()=>{})};
+  pc.onicecandidate=ev=>{
+    if(ev.candidate&&call)broadcastTo(call.peerNumber,'call-ice',{callId:call.id,candidate:ev.candidate.toJSON(),fromId:profile.id,fromNumber:profile.number,toNumber:call.peerNumber});
+  };
+  pc.onconnectionstatechange=()=>{
+    if(!call)return;
+    if(pc.connectionState==='connected'){$('callStatus').textContent='🟢 Em chamada pelo número virtual';startCallTimer()}
+    if(pc.connectionState==='failed'){$('callStatus').textContent='⚠️ A voz não conectou nesta rede. Tente de novo com internet melhor.'}
+    if(pc.connectionState==='disconnected'){$('callStatus').textContent='⚠️ Conexão da chamada caiu…'}
+  };
+  return pc;
+}
+async function getMic(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('sem-microfone');
+  return navigator.mediaDevices.getUserMedia({audio:true,video:false});
+}
+async function startCall(number){
+  number=String(number).replace(/\D/g,'');
+  if(!profile){showRegister();return}
+  if(call||pendingOffer){alert('Você já está em uma chamada.');return}
+  if(number===profile.number){alert('Esse é o seu próprio número virtual.');return}
+  if(isBlocked(number)){alert('Você bloqueou esse número.');return}
+  const peer=findOnline(number);
+  if(!peer){alert('Esse número não está online agora. A pessoa precisa abrir o link e estar com o app aberto para receber a chamada.');return}
+  let stream;
+  try{stream=await getMic()}
+  catch(e){alert('Microfone não liberado. Toque em Permitir quando o aparelho pedir. Se abriu dentro do WhatsApp e não pediu, abra o link no Chrome.');return}
+  const pc=newPeerConnection();
+  call={id:uid(),peerNumber:number,peerName:peer.name,pc:pc,stream:stream,role:'caller',muted:false,timer:null,pendingIce:[],remoteSet:false};
+  keepTopics.add(inboxTopic(number));
+  stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+  showCall('Chamando…',peer.name+' • '+fmtNum(number),'Tocando no Celular Virtual da outra pessoa…',
+    '<button style="background:#d32f2f;grid-column:1/-1" onclick="endCall(true)">📴 Cancelar chamada</button>');
+  try{
+    const offer=await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    const ok=await broadcastTo(number,'call-offer',{callId:call.id,sdp:pc.localDescription.toJSON?pc.localDescription.toJSON():{type:offer.type,sdp:offer.sdp},fromId:profile.id,fromName:profile.name,fromNumber:profile.number,toNumber:number});
+    if(!ok)throw new Error('sem-envio');
+    call.timeout=setTimeout(()=>{if(call&&call.role==='caller'&&!call.remoteSet){toast('Ninguém atendeu.');endCall(true)}},45000);
+  }catch(e){
+    toast('⚠️ Não consegui chamar agora. Confira sua internet.');
+    cleanupCall();
+  }
+}
+function incomingOffer(p){
+  const from=String(p.fromNumber||'').replace(/\D/g,'');
+  if(!from||from===profile.number||isBlocked(from))return;
+  if(call||pendingOffer){
+    broadcastTo(from,'call-busy',{callId:p.callId,fromId:profile.id,fromNumber:profile.number,toNumber:from});
+    return;
+  }
+  pendingOffer=p;
+  showCall('📞 Chamada recebida',String(p.fromName||'Usuário')+' • '+fmtNum(from),'Chamada interna pelo número virtual. Microfone só liga se você aceitar.',
+    '<button style="background:linear-gradient(135deg,#00c853,#009624)" onclick="acceptCall()">✅ Aceitar</button>'+
+    '<button style="background:#d32f2f" onclick="rejectCall()">❌ Recusar</button>');
+  ringStart();
+  pendingOffer._timeout=setTimeout(()=>{if(pendingOffer&&pendingOffer.callId===p.callId)rejectCall(true)},45000);
+}
+async function acceptCall(){
+  const p=pendingOffer;if(!p)return;
+  clearTimeout(p._timeout);ringStop();
+  const from=String(p.fromNumber).replace(/\D/g,'');
+  let stream;
+  try{stream=await getMic()}
+  catch(e){
+    alert('Microfone não liberado. Toque em Permitir quando o aparelho pedir. Se abriu dentro do WhatsApp e não pediu, abra o link no Chrome.');
+    pendingOffer=null;hideCall();
+    broadcastTo(from,'call-reject',{callId:p.callId,fromId:profile.id,fromNumber:profile.number,toNumber:from});
+    return;
+  }
+  const pc=newPeerConnection();
+  call={id:p.callId,peerNumber:from,peerName:String(p.fromName||'Usuário'),pc:pc,stream:stream,role:'callee',muted:false,timer:null,pendingIce:[],remoteSet:false};
+  keepTopics.add(inboxTopic(from));
+  pendingOffer=null;
+  stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+  showCall('Em chamada',call.peerName+' • '+fmtNum(from),'Conectando a voz…',callButtonsInCall());
+  try{
+    await pc.setRemoteDescription(new RTCSessionDescription(p.sdp));
+    call.remoteSet=true;
+    for(const c of (p._ice||[])){try{await pc.addIceCandidate(new RTCIceCandidate(c))}catch(e){window.__cvLog.push('ice-erro '+(e&&e.message))}}
+    for(const c of call.pendingIce){try{await pc.addIceCandidate(new RTCIceCandidate(c))}catch(e){window.__cvLog.push('ice-erro '+(e&&e.message))}}
+    call.pendingIce=[];
+    const answer=await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    await broadcastTo(from,'call-answer',{callId:call.id,sdp:pc.localDescription.toJSON?pc.localDescription.toJSON():{type:answer.type,sdp:answer.sdp},fromId:profile.id,fromName:profile.name,fromNumber:profile.number,toNumber:from});
+    startCallTimer();
+  }catch(e){
+    toast('⚠️ Não consegui conectar a voz nesta rede.');
+    endCall(true);
+  }
+}
+function rejectCall(silent){
+  const p=pendingOffer;if(!p)return;
+  clearTimeout(p._timeout);ringStop();pendingOffer=null;hideCall();
+  broadcastTo(String(p.fromNumber).replace(/\D/g,''),'call-reject',{callId:p.callId,fromId:profile.id,fromNumber:profile.number,toNumber:String(p.fromNumber).replace(/\D/g,'')});
+  if(!silent)toast('Chamada recusada');
+}
+async function handleAnswer(p){
+  if(!call||p.callId!==call.id)return;
+  clearTimeout(call.timeout);
+  try{
+    await call.pc.setRemoteDescription(new RTCSessionDescription(p.sdp));
+    call.remoteSet=true;
+    for(const c of call.pendingIce){try{await call.pc.addIceCandidate(new RTCIceCandidate(c))}catch(e){window.__cvLog.push('ice-erro '+(e&&e.message))}}
+    call.pendingIce=[];
+    $('callStatus').textContent='🟢 Em chamada pelo número virtual';
+    $('callBtns').innerHTML=callButtonsInCall();
+    startCallTimer();
+  }catch(e){toast('⚠️ Não consegui conectar a voz nesta rede.');endCall(true)}
+}
+async function handleIce(p){
+  if(!p.candidate)return;
+  if(!call&&pendingOffer&&p.callId===pendingOffer.callId){
+    pendingOffer._ice=pendingOffer._ice||[];pendingOffer._ice.push(p.candidate);return;
+  }
+  if(!call||p.callId!==call.id)return;
+  if(!call.remoteSet){call.pendingIce.push(p.candidate);return}
+  try{await call.pc.addIceCandidate(new RTCIceCandidate(p.candidate))}catch(e){window.__cvLog.push('ice-erro '+(e&&e.message))}
+}
+function toggleMute(){
+  if(!call||!call.stream)return;
+  call.muted=!call.muted;
+  call.stream.getAudioTracks().forEach(t=>{t.enabled=!call.muted});
+  const b=$('muteBtn');if(b)b.textContent=call.muted?'🔊 Tirar do mudo':'🔇 Mudo';
+  toast(call.muted?'Microfone no mudo 🔇':'Microfone ligado 🔊');
+}
+function cleanupCall(){
+  ringStop();
+  if(call){
+    clearTimeout(call.timeout);clearInterval(call.timer);
+    try{call.stream&&call.stream.getTracks().forEach(t=>t.stop())}catch(e){}
+    try{call.pc&&call.pc.close()}catch(e){}
+    keepTopics.delete(inboxTopic(call.peerNumber));
+    leaveTopic(inboxTopic(call.peerNumber));
+    call=null;
+  }
+  const a=$('remoteAudio');if(a)a.srcObject=null;
+  hideCall();
+}
+async function endCall(notifyPeer){
+  if(pendingOffer){rejectCall();return}
+  if(!call)return;
+  const peer=call.peerNumber,id=call.id,wasCaller=call.role==='caller'&&!call.remoteSet;
+  if(notifyPeer){
+    try{await Promise.race([broadcastTo(peer,wasCaller?'call-cancel':'call-end',{callId:id,fromId:profile.id,fromNumber:profile.number,toNumber:peer}),new Promise(r=>setTimeout(r,2000))])}catch(e){}
+  }
+  cleanupCall();
+  toast('Chamada encerrada ✅');
+}
+function handleIncoming(event,p){window.__cvLog.push('recv '+event);
+  if(event==='msg')receiveMsg(p);
+  else if(event==='msg-delete')receiveMsgDelete(p);
+  else if(event==='call-offer')incomingOffer(p);
+  else if(event==='call-answer')handleAnswer(p);
+  else if(event==='call-ice')handleIce(p);
+  else if(event==='call-reject'){if(call&&p.callId===call.id){cleanupCall();toast('A pessoa recusou a chamada.')} }
+  else if(event==='call-busy'){if(call&&p.callId===call.id){cleanupCall();toast('A pessoa já está em outra chamada.')} }
+  else if(event==='call-end'||event==='call-cancel'){
+    if(call&&p.callId===call.id){cleanupCall();toast(event==='call-cancel'?'A pessoa cancelou a chamada.':'A pessoa desligou.')}
+    else if(pendingOffer&&p.callId===pendingOffer.callId){clearTimeout(pendingOffer._timeout);ringStop();pendingOffer=null;hideCall();toast('A pessoa cancelou a chamada.')}
+  }
+}
+/* ===== Câmera + Fotos ===== */
+let shots=[];try{shots=JSON.parse(localStorage.getItem('cv_shots')||'[]')}catch(e){shots=[]}
+function camera(){$('panel').innerHTML=head('📷 Câmera')+'<div id="camBox"><div class="scene">🏍️</div></div>'+
+'<button class="btn" onclick="startCam()">▶️ Ligar câmera de verdade</button>'+
+'<button class="btn btnG" onclick="snap()">📸 Tirar foto</button><p class="small">A câmera só liga se você apertar o botão. Sem ligar, a foto sai da cena de exemplo. A foto vai para o app Fotos.</p>'}
 async function startCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
 $('camBox').innerHTML='<video id="vid" autoplay playsinline muted></video>';$('vid').srcObject=stream}
 catch(e){alert('Câmera não liberada. Você pode tirar foto da cena de exemplo.')}}
@@ -95,46 +687,90 @@ function snap(){const c=document.createElement('canvas');c.width=480;c.height=64
 if(v&&stream){x.drawImage(v,0,0,480,640)}else{const g=x.createLinearGradient(0,0,0,640);g.addColorStop(0,'#57b6ff');g.addColorStop(.55,'#57b6ff');g.addColorStop(.56,'#168a4c');g.addColorStop(1,'#0b5a30');x.fillStyle=g;x.fillRect(0,0,480,640);x.font='150px serif';x.textAlign='center';x.fillText('🏍️',240,380)}
 shots.unshift(c.toDataURL('image/jpeg',.75));shots=shots.slice(0,12);localStorage.setItem('cv_shots',JSON.stringify(shots));alert('Foto salva em Fotos ✅')}
 function fotos(){const demo=['linear-gradient(135deg,#f5c542,#ff7043)','linear-gradient(135deg,#29b6f6,#1565c0)','linear-gradient(135deg,#66bb6a,#1b5e20)','linear-gradient(135deg,#ab47bc,#4a148c)','linear-gradient(135deg,#26a69a,#004d40)','linear-gradient(135deg,#ef5350,#7f0000)'];
-$('panel').innerHTML=head('🖼️ Fotos')+`<div class="photos">${shots.map(s=>`<img src="${s}" onclick="bigPhoto(this.src)">`).join('')}${demo.map(d=>`<div style="background:${d}" onclick="alert('Foto de exemplo do protótipo')"></div>`).join('')}</div><div id="big"></div>`}
-function bigPhoto(src){$('big').innerHTML=`<img src="${src}" style="width:100%;border-radius:18px;margin-top:12px">`}
+$('panel').innerHTML=head('🖼️ Fotos')+'<div class="photos">'+shots.map(s=>'<img src="'+s+'" onclick="bigPhoto(this.src)">').join('')+demo.map(d=>'<div style="background:'+d+'" onclick="alert(\'Foto de exemplo\')"></div>').join('')+'</div><div id="big"></div>'}
+function bigPhoto(src){$('big').innerHTML='<img src="'+src+'" style="width:100%;border-radius:18px;margin-top:12px">'}
 /* Relógio */
 let sw=0,swT=null;
-function relogio(){$('panel').innerHTML=head('⏰ Relógio')+`<div class="big" id="liveClock">--:--:--</div><p style="text-align:center">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
-<h3>Cronômetro</h3><div class="big" id="sw">00:00.0</div><button class="btn btnG" onclick="swStart()">▶️ Começar / Pausar</button><button class="btn btn2" onclick="sw=0;swT&&clearInterval(swT);swT=null;updSw()">Zerar</button>`;tick()}
+function relogio(){$('panel').innerHTML=head('⏰ Relógio')+'<div class="big" id="liveClock">--:--:--</div><p style="text-align:center">'+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</p>'+
+'<h3>Cronômetro</h3><div class="big" id="sw">00:00.0</div><button class="btn btnG" onclick="swStart()">▶️ Começar / Pausar</button><button class="btn btn2" onclick="sw=0;swT&&clearInterval(swT);swT=null;updSw()">Zerar</button>';tick()}
 function updSw(){const e=$('sw');if(e)e.textContent=String(Math.floor(sw/600)).padStart(2,'0')+':'+String(Math.floor(sw/10)%60).padStart(2,'0')+'.'+(sw%10)}
 function swStart(){if(swT){clearInterval(swT);swT=null}else{swT=setInterval(()=>{sw++;updSw()},100)}}
 /* Calculadora */
 let expr='';
-function calc(){$('panel').innerHTML=head('🧮 Calculadora')+`<div class="calcD" id="cd">${expr||'0'}</div><div class="calc">${['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='].map(k=>`<button class="${'÷×−+='.includes(k)?'op':''}" onclick="ck('${k}')">${k}</button>`).join('')}</div>`}
+function calc(){$('panel').innerHTML=head('🧮 Calculadora')+'<div class="calcD" id="cd">'+(expr||'0')+'</div><div class="calc">'+['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='].map(k=>'<button class="'+('÷×−+='.includes(k)?'op':'')+'" onclick="ck(\''+k+'\')">'+k+'</button>').join('')+'</div>'}
 function ck(k){if(k==='C')expr='';else if(k==='⌫')expr=expr.slice(0,-1);else if(k==='='){try{expr=String(Function('return ('+expr.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-')+')')())}catch(e){expr='Erro'}}
 else expr+=k;$('cd').textContent=expr||'0'}
 /* Notas */
-let notes=JSON.parse(localStorage.getItem('cv_notes')||'[]');
-function notas(){$('panel').innerHTML=head('📝 Notas')+`<textarea id="note" rows="3" placeholder="Escreva sua nota…"></textarea><button class="btn" onclick="addNote()">Salvar nota</button>
-${notes.length?notes.map((n,i)=>`<div class="note"><button onclick="delNote(${i})">Apagar</button>${n}</div>`).join(''):'<p class="small">Nenhuma nota ainda.</p>'}`}
-function addNote(){const v=$('note').value.trim();if(!v)return;notes.unshift(v.replace(/</g,'&lt;'));localStorage.setItem('cv_notes',JSON.stringify(notes));notas()}
+let notes=[];try{notes=JSON.parse(localStorage.getItem('cv_notes')||'[]')}catch(e){notes=[]}
+function notas(){$('panel').innerHTML=head('📝 Notas')+'<textarea id="note" rows="3" placeholder="Escreva sua nota…"></textarea><button class="btn" onclick="addNote()">Salvar nota</button>'+
+(notes.length?notes.map((n,i)=>'<div class="note"><button onclick="delNote('+i+')">Apagar</button>'+esc(n)+'</div>').join(''):'<p class="small">Nenhuma nota ainda.</p>')}
+function addNote(){const v=$('note').value.trim();if(!v)return;notes.unshift(v);localStorage.setItem('cv_notes',JSON.stringify(notes));notas()}
 function delNote(i){notes.splice(i,1);localStorage.setItem('cv_notes',JSON.stringify(notes));notas()}
-/* Ajustes */
-function ajustes(){$('panel').innerHTML=head('⚙️ Ajustes')+`<p><b>Papel de parede</b></p><select onchange="wall(this.value)"><option value="">Azul premium</option><option value="w2">Roxo e ouro</option><option value="w3">Verde noite</option></select>
-<button class="btn btn2" onclick="alert('Brilho no máximo ✅ (simulado)')">☀️ Brilho</button>
-<button class="btn btn2" onclick="alert('Wi-Fi conectado ✅ (simulado)')">📶 Wi-Fi</button>
-<button class="btn btnR" onclick="if(confirm('Apagar notas, mensagens e fotos do protótipo?')){localStorage.clear();msgs=[];notes=[];shots=[];alert('Apagado ✅')}">Apagar dados do protótipo</button>
-<p class="small">Celular Virtual Vanderlei — protótipo v1</p>`}
+/* Ajustes / cadastro / código aberto */
+function ajustes(){
+  $('panel').innerHTML=head('⚙️ Ajustes')+
+  '<div class="mycard"><div class="lbl">Meu número virtual</div><div class="num">'+fmtNum(profile.number)+'</div><div class="who">'+esc(profile.name)+'</div>'+
+  '<div class="acts"><button onclick="copyMyNumber()">📋 Copiar número</button><button onclick="shareApp()">🔗 Compartilhar link</button></div></div>'+
+  '<label><b>Nome ou apelido</b><input id="setName" maxlength="30" value="'+esc(profile.name)+'"></label>'+
+  '<button class="btn" onclick="saveName()">Salvar nome</button>'+
+  '<label><b>Trocar os 4 últimos números</b><input id="setFinal" inputmode="numeric" maxlength="4" placeholder="Ex.: 3838"></label>'+
+  '<button class="btn btn2" onclick="changeFinal()">Trocar final do meu número</button>'+
+  '<p><b>Papel de parede</b></p><select onchange="wall(this.value)"><option value="">Azul premium</option><option value="w2">Roxo e ouro</option><option value="w3">Verde noite</option></select>'+
+  '<div class="warn"><b>Como funciona:</b> cada usuário que abre o link cadastra nome/apelido e ganha um número virtual próprio, salvo no aparelho. Dá para ligar e mandar mensagem para outro usuário <b>online</b> pelo número virtual.<br><br>'+
+  '<b>Limites honestos:</b> não é chip, não liga para telefone real, precisa de internet, não chama com o app fechado e não tem histórico no servidor — quem abrir depois pode não ver mensagens antigas. Em algumas redes a voz pode não conectar.</div>'+
+  '<a class="link" href="'+CODE_LINK+'" target="_blank" rel="noopener">💻 Código aberto no GitHub (licença MIT)</a>'+
+  '<button class="btn btnR" onclick="eraseAll()">Apagar cadastro e dados deste aparelho</button>'+
+  '<p class="small">Celular Virtual Vanderlei v2 — gratuito e de código aberto.</p>';
+}
+function saveName(){
+  const name=$('setName').value.trim().slice(0,30);
+  if(!name){alert('Digite seu nome ou apelido.');return}
+  profile.name=name;saveProfile();trackPresence();ajustes();toast('Nome salvo ✅');
+}
+function changeFinal(){
+  const f=$('setFinal').value.replace(/\D/g,'');
+  if(!/^\d{4}$/.test(f)){alert('Digite 4 números para o novo final.');return}
+  let candidate=profile.number.slice(0,4)+f;
+  if(candidate===profile.number){toast('Esse já é o final do seu número.');return}
+  if(numberTakenOnline(candidate,profile.id)){
+    candidate=freshNumber(f,profile.id);
+    if(numberTakenOnline(candidate,profile.id)){alert('Esse final já está em uso por alguém online. Tente outro.');return}
+    toast('Final trocado; começo ajustado para não repetir número online');
+  }
+  const old=profile.number;
+  profile.number=candidate;saveProfile();
+  const oldTopic=inboxTopic(old);
+  wsRef++;wsSend({topic:oldTopic,event:'phx_leave',payload:{},ref:String(wsRef)});
+  joinedTopics.delete(oldTopic);
+  joinInbox();trackPresence();ajustes();
+  toast('✅ Seu novo número virtual: '+fmtNum(profile.number));
+}
+function eraseAll(){
+  if(!confirm('Apagar seu cadastro, conversas, notas e fotos deste aparelho? Você vai cadastrar um número novo.'))return;
+  localStorage.clear();location.reload();
+}
 function wall(v){$('screen').className='screen '+v}
-/* Vanderlei */
-function vanderlei(){$('panel').innerHTML=head('👑 Vanderlei Apps')+`
-<a class="link" href="https://vanderlei3838.github.io/vanderlei-apps/?v=3" target="_blank" rel="noopener">📱 Ver aplicativos personalizados</a>
-<a class="link" href="https://vanderlei3838.github.io/jogos-vanderlei-apps/?v=5" target="_blank" rel="noopener">🎮 Jogos para crianças</a>
-<a class="link" href="https://vanderlei3838.github.io/vanderlei-mobilidade/" target="_blank" rel="noopener">🏍️ Vanderlei Mobilidade</a>
-<a class="link" href="https://wa.me/5514991079747" target="_blank" rel="noopener">💬 WhatsApp (14) 99107-9747</a>`}
-function jogos(){$('panel').innerHTML=head('🎮 Jogos')+`<a class="link" href="https://vanderlei3838.github.io/jogos-vanderlei-apps/?v=5" target="_blank" rel="noopener">▶️ Abrir jogos das crianças</a><p class="small">Turminha da Motoquinha, Corrida, Cores e Números e Memória dos Bichinhos.</p>`}
-function mobilidade(){$('panel').innerHTML=head('🏍️ Mobilidade')+`<a class="link" href="https://vanderlei3838.github.io/vanderlei-mobilidade/" target="_blank" rel="noopener">▶️ Abrir Vanderlei Mobilidade</a><p class="small">Moto, carro e entrega em Avaré.</p>`}
-function calendario(){const d=new Date();$('panel').innerHTML=head('📅 Calendário')+`<div class="big">${d.getDate()}</div><p style="text-align:center;font-size:20px">${d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}<br>${d.toLocaleDateString('pt-BR',{weekday:'long'})}</p>`}
+/* Vanderlei / outros */
+function vanderlei(){$('panel').innerHTML=head('👑 Vanderlei Apps')+
+'<a class="link" href="https://vanderlei3838.github.io/vanderlei-apps/?v=3" target="_blank" rel="noopener">📱 Ver aplicativos personalizados</a>'+
+'<a class="link" href="https://vanderlei3838.github.io/jogos-vanderlei-apps/?v=5" target="_blank" rel="noopener">🎮 Jogos para crianças</a>'+
+'<a class="link" href="https://vanderlei3838.github.io/vanderlei-mobilidade/" target="_blank" rel="noopener">🏍️ Vanderlei Mobilidade</a>'+
+'<a class="link" href="https://wa.me/5514991079747" target="_blank" rel="noopener">💬 WhatsApp (14) 99107-9747</a>'+
+'<a class="link" href="'+CODE_LINK+'" target="_blank" rel="noopener">💻 Código aberto do Celular Virtual</a>'}
+function jogos(){$('panel').innerHTML=head('🎮 Jogos')+'<a class="link" href="https://vanderlei3838.github.io/jogos-vanderlei-apps/?v=5" target="_blank" rel="noopener">▶️ Abrir jogos das crianças</a><p class="small">Turminha da Motoquinha, Corrida, Cores e Números e Memória dos Bichinhos.</p>'}
+function mobilidade(){$('panel').innerHTML=head('🏍️ Mobilidade')+'<a class="link" href="https://vanderlei3838.github.io/vanderlei-mobilidade/" target="_blank" rel="noopener">▶️ Abrir Vanderlei Mobilidade</a><p class="small">Moto, carro e entrega em Avaré.</p>'}
+function calendario(){const d=new Date();$('panel').innerHTML=head('📅 Calendário')+'<div class="big">'+d.getDate()+'</div><p style="text-align:center;font-size:20px">'+d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+'<br>'+d.toLocaleDateString('pt-BR',{weekday:'long'})+'</p>'}
 /* Instalar */
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 $('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}
 else alert('Para instalar: abra este link no Chrome, toque nos ⋮ e em “Instalar aplicativo” / “Adicionar à tela inicial”.')};
 if(matchMedia('(display-mode: standalone)').matches)$('install').textContent='✅ Aplicativo instalado';
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=2').catch(()=>{});
+/* início: conecta sem pedir permissão; cadastro só na primeira abertura */
+renderMyCard();
+connectServer();
+if(!profile)showRegister();
+/* apoio a teste automatizado (sem dados pessoais além do próprio aparelho) */
+window.__cv={get joined(){return [...joinedTopics]},get wsState(){return ws?ws.readyState:-1},get profile(){return profile},get presence(){return [...presence.values()]},get call(){return call?{id:call.id,peerNumber:call.peerNumber,state:call.pc?call.pc.connectionState:null,signaling:call.pc?call.pc.signalingState:null,ice:call.pc?call.pc.iceConnectionState:null,localDesc:!!(call.pc&&call.pc.localDescription),remoteSet:call.remoteSet}:null},get pendingOffer(){return !!pendingOffer},onlineUsers:onlineUsers};
 </script></body></html>
